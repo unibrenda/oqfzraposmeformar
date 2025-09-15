@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jovens no Mercado de Trabalho: O Jogo Mudou!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Fun & Vibrant (Teal, Orange, Light Gray) -->
+    <!-- Application Structure Plan: A single-page, vertical scrolling "feature article" designed for teens. The structure breaks the source article into thematic, digestible chunks: 1) A catchy hero section. 2) The current "vibe" of the job market. 3) An interactive card section on what Gen Z values. 4) A clear explanation of "soft skills." 5) Actionable tips. 6) A section on higher education. 7) A new section on creating a CV without experience. 8) A concluding section that prompts textual analysis. This narrative flow guides the student from understanding the context to applying for a job, and finally to analyzing the text itself. -->
+    <!-- Visualization & Content Choices: Report Info: Analysis of Gen Z in the job market. Goal: Summarize and adapt the content for teens studying news genres. Viz/Presentation Method: Interactive HTML cards, bold typography, and emoji-driven lists. Interaction: Cards in the "Gen Z" section reveal more info on click. Elements animate on scroll. Justification: Since the content is qualitative analysis, interactive text-based elements are more effective than charts. The card interaction breaks down complex ideas into smaller, manageable pieces, encouraging exploration. The overall design mimics an online feature, making it a perfect specimen for genre analysis. Library/Method: Vanilla JS for interactions, Tailwind CSS for styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(13, 148, 136, 0.2);
+        }
+        .card .description {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding-top 0.5s ease-in-out;
+        }
+        .card.active .description {
+            max-height: 500px;
+            padding-top: 1rem;
+        }
+        .animated {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animated.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-4xl md:text-6xl font-black text-gray-900 leading-tight uppercase">Mercado de Trabalho:</h1>
+            <h2 class="text-4xl md:text-6xl font-black text-teal-500 leading-tight uppercase">O Jogo Mudou!</h2>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto animated">Conseguir o primeiro trampo: o que a Geração Atual realmente quer e as skills que ninguém te conta na escola. Vamos desvendar o que está rolando no mundo do trabalho para quem está começando agora.</p>
+        </section>
+
+        <section id="cenario" class="py-16">
+            <div class="text-center mb-12 animated">
+                <h2 class="text-3xl font-bold text-gray-900">Qual é a vibe do momento? 🤔</h2>
+                <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Entrar no mercado de trabalho sempre foi um desafio, mas agora o "chefão final" ficou mais difícil. A pandemia bagunçou o correto e acelerou um monte de mudanças.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 text-center animated">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-teal-500">O Dilema do 1º Emprego</h3>
+                    <p class="mt-2 text-gray-600">É o clássico: pedem experiência, mas como ter experiência se ninguém dá a primeira chance? A competitividade está alta e a pressão pra chegar sabendo TUDO é real.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-teal-500">O Efeito Pandemia</h3>
+                    <p class="mt-2 text-gray-600">O home office virou normal, as reuniões são por vídeo e a tecnologia virou a melhor amiga (ou inimiga) de todo mundo. Quem não manja do digital, fica para trás.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="gen-z" class="py-16">
+            <div class="text-center mb-12 animated">
+                <h2 class="text-3xl font-bold text-gray-900">O que a galera da Geração Atual <span class="text-teal-500">REALMENTE</span> quer?</h2>
+                <p class="mt-2 text-gray-600">A gente não quer só um salário no fim do mês. A busca é por algo a mais. Clica aí pra sacar qual é a nossa praia:</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 animated">
+                <div class="card bg-white p-6 rounded-lg shadow-lg cursor-pointer border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">🎯 Propósito</h3>
+                    <div class="description text-gray-600">Queremos trampar em lugares que tenham a ver com os nossos valores. Fazer algo que impacte o mundo de verdade, e não só bater o ponto.</div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-lg cursor-pointer border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">⏰ Flexibilidade</h3>
+                    <div class="description text-gray-600">A ideia de ficar preso num escritório das 8h às 18h já era. A gente quer liberdade de horário e a opção de trabalhar de onde quiser (oi, home office!).</div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-lg cursor-pointer border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">🧠 Saúde Mental</h3>
+                    <div class="description text-gray-600">Trabalho que te deixa esgotado? Tô fora! Buscamos empresas que se preocupam com o bem-estar e que evitem o burnout (esgotamento).</div>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-lg cursor-pointer border border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center">🤝 Diversidade</h3>
+                    <div class="description text-gray-600">Queremos um ambiente com gente de todo tipo, com ideias diferentes e onde todo mundo se sinta seguro e respeitado. Inclusão não é só discurso, é prática.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="soft-skills" class="py-16 bg-white rounded-lg animated shadow-lg">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">As "Soft Skills": O seu poder secreto 🦸</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Sabe aquelas habilidades que não estão no boletim, mas que valem ouro? São as soft skills. É o seu "jeitinho", a sua capacidade de lidar com a galera e com os perrengues.</p>
+                <div class="mt-8 grid md:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
+                    <div class="bg-gray-100 p-4 rounded-md">
+                        <p class="font-bold text-teal-600">Comunicação</p>
+                        <p class="text-sm text-gray-600">Saber trocar uma ideia, explicar seus pontos e ouvir os outros sem tretar.</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-md">
+                        <p class="font-bold text-teal-600">Trabalho em Equipe</p>
+                        <p class="text-sm text-gray-600">Ninguém faz nada sozinho. É saber colaborar, dividir as tarefas e ajudar a galera.</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-md">
+                        <p class="font-bold text-teal-600">Resolução de Problemas</p>
+                        <p class="text-sm text-gray-600">Deu ruim? É ter a manha de pensar numa solução criativa em vez de entrar em pânico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dicas" class="py-16">
+            <div class="text-center mb-12 animated">
+                <h2 class="text-3xl font-bold text-gray-900">Modo PRO: Dicas pra entrar no jogo 🚀</h2>
+                <p class="mt-2 text-gray-600">Ok, o cenário tá aí. Mas como faz pra se dar bem? Anota aí o bizu:</p>
+            </div>
+            <div class="max-w-2xl mx-auto space-y-4 animated">
+                <p class="bg-white p-4 rounded-lg font-semibold border-l-4 border-teal-500 shadow-md">🎓 <span class="font-bold">Seja um eterno aprendiz:</span> O mundo muda rápido. Faça cursos, veja tutoriais, aprenda coisas novas sempre.</p>
+                <p class="bg-white p-4 rounded-lg font-semibold border-l-4 border-teal-500 shadow-md">💡 <span class="font-bold">Aposte nas soft skills:</span> Mostre que você sabe se comunicar, é criativo e bom de grupo. Isso conta mais que muita nota 10.</p>
+                <p class="bg-white p-4 rounded-lg font-semibold border-l-4 border-teal-500 shadow-md">🌐 <span class="font-bold">Turbine seu networking:</span> Converse com as pessoas, participe de eventos (até online), crie um perfil legal no LinkedIn. Contatos abrem portas.</p>
+                <p class="bg-white p-4 rounded-lg font-semibold border-l-4 border-teal-500 shadow-md">💖 <span class="font-bold">Cuide da sua mente:</span> Não deixe a pressão te derrubar. Saber a hora de parar e respirar é fundamental.</p>
+            </div>
+        </section>
+
+        <section id="ensino-superior" class="py-16">
+            <div class="text-center mb-12 animated">
+                <h2 class="text-3xl font-bold text-gray-900">O Upgrade que a Faculdade Dá 🎓</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Ter um diploma de ensino superior ainda é um dos maiores 'power-ups' pra turbinar sua carreira. Mas como faz pra entrar sem vender um rim? Se liga nas missões gratuitas:</p>
+            </div>
+            <div class="max-w-2xl mx-auto space-y-4 animated">
+                <div class="bg-white p-6 rounded-lg border-l-4 border-teal-500 shadow-md">
+                    <h3 class="font-bold text-lg text-teal-600">Missão #1: O Combo ENEM + Sisu</h3>
+                    <p class="mt-1 text-gray-600">Você faz o ENEM (Exame Nacional do Ensino Médio) e, com a sua nota, se inscreve no Sisu (Sistema de Seleção Unificada). É por ele que você disputa vagas nas universidades públicas (federais e estaduais) de todo o Brasil. Totalmente de graça!</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg border-l-4 border-teal-500 shadow-md">
+                    <h3 class="font-bold text-lg text-teal-600">Missão #2: Vestibulares Próprios</h3>
+                    <p class="mt-1 text-gray-600">Muitas universidades públicas, principalmente as estaduais (como a USP, Unicamp, UERJ), têm suas próprias provas. Fique de olho no calendário delas! Também são gratuitas e super conceituadas.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-lg border-l-4 border-teal-500 shadow-md">
+                    <h3 class="font-bold text-lg text-teal-600">Side Quest: Prouni e Institutos Federais</h3>
+                    <p class="mt-1 text-gray-600">Com a nota do ENEM, você também pode tentar o Prouni, que dá bolsas de 100% em faculdades particulares. Além disso, os Institutos Federais (IFs) oferecem cursos técnicos e superiores de altíssima qualidade e de graça!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="curriculo" class="py-16">
+            <div class="text-center mb-12 animated">
+                <h2 class="text-3xl font-bold text-gray-900">Seu Cartão de Visita: O Currículo 📄</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Beleza, você tá pronto pro jogo. Mas como você se apresenta pra uma empresa? Com um currículo! Pensa nele como o seu "trailer" profissional.</p>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="bg-white p-6 rounded-lg animated shadow-lg">
+                    <h3 class="font-bold text-xl text-teal-600 mb-3">Como montar um currículo sem ter trampado antes?</h3>
+                    <p class="text-gray-600 mb-4">Sem pânico! Você tem muito mais a mostrar do que imagina. O segredo é focar nas suas skills e experiências de vida, não só em empregos formais:</p>
+                    <ul class="space-y-2 list-disc list-inside text-gray-700">
+                        <li><strong>Trabalhos da escola/faculdade:</strong> Fez um projeto incrível que te deu orgulho? Bota no currículo!</li>
+                        <li><strong>Trabalho voluntário:</strong> Ajudou em algum evento ou ONG? Mostra iniciativa e responsabilidade.</li>
+                        <li><strong>Projetos pessoais:</strong> Manja de editar vídeos, criou um blog, organiza o time do bairro? Isso conta (e muito!).</li>
+                        <li><strong>Habilidades que você aprendeu:</strong> Sabe falar outra língua, manja de Photoshop, Excel ou sabe programar o básico? É ouro!</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg animated shadow-lg">
+                    <h3 class="font-bold text-xl text-teal-600 mb-3">O que não pode faltar de jeito nenhum?</h3>
+                    <p class="text-gray-600 mb-4">Seu currículo precisa ser direto e reto. Aqui vai o checklist do sucesso:</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                         <p class="bg-gray-100 p-3 rounded-md"><span class="font-bold text-gray-800">1. Dados Pessoais:</span> Seu nome completo, celular, e-mail e cidade. Se tiver um LinkedIn, já manda o link.</p>
+                         <p class="bg-gray-100 p-3 rounded-md"><span class="font-bold text-gray-800">2. Objetivo:</span> Uma frase curta dizendo o que você busca. Ex: "Busco minha primeira oportunidade como Jovem Aprendiz na área de design."</p>
+                         <p class="bg-gray-100 p-3 rounded-md"><span class="font-bold text-gray-800">3. Formação:</span> Onde você estuda (ou estudou), o curso e quando termina.</p>
+                         <p class="bg-gray-100 p-3 rounded-md"><span class="font-bold text-gray-800">4. Habilidades e Competências:</span> Aquele espacinho pra brilhar e listar tudo que você sabe fazer (idiomas, softwares, etc.).</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg animated shadow-lg">
+                     <h3 class="font-bold text-xl text-teal-600 mb-3">Onde criar essa belezinha de graça?</h3>
+                     <p class="text-gray-600">Não precisa ser nenhum gênio do design. Tem ferramentas online que te dão uma força gigante e deixam seu currículo com cara de profissional:</p>
+                     <div class="mt-4 grid md:grid-cols-3 gap-4">
+                        <div class="bg-teal-50 p-4 rounded-lg flex-1 border border-teal-200">
+                            <p class="font-bold text-gray-800">Canva</p>
+                            <p class="text-gray-600 text-sm">Tem MILHARES de modelos prontos, super estilosos e fáceis de editar. É só escolher um e colocar suas infos.</p>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg flex-1 border border-teal-200">
+                            <p class="font-bold text-gray-800">Google Docs</p>
+                            <p class="text-gray-600 text-sm">O bom e velho Docs também tem uma galeria de modelos de currículo. É mais básico, mas funciona super bem e é fácil de salvar em PDF.</p>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg flex-1 border border-teal-200">
+                            <p class="font-bold text-gray-800">LinkedIn</p>
+                            <p class="text-gray-600 text-sm">Não é só uma rede social! O LinkedIn é O lugar pra ter seu currículo online. Muitas empresas olham direto por lá.</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analise" class="py-16 mt-10 border-t-2 border-teal-500 border-dashed animated">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">Sua vez de ser o(a) Repórter! ✍️</h2>
+                <p class="mt-4 text-lg max-w-3xl mx-auto text-gray-600">Agora que você já leu tudo, use seus superpoderes de análise de texto que você tá aprendendo na aula. Pense sobre esta página como se fosse uma matéria para estudo:</p>
+                <div class="mt-8 space-y-4 max-w-2xl mx-auto text-left text-teal-600 font-semibold">
+                    <p class="bg-white shadow-md p-4 rounded-lg">1. Para quem este texto foi escrito? Como a linguagem e o visual foram pensados para essa galera?</p>
+                    <p class="bg-white shadow-md p-4 rounded-lg">2. Qual é a principal "notícia" ou ideia que a página quer passar? O título ajuda a entender isso?</p>
+                    <p class="bg-white shadow-md p-4 rounded-lg">3. O texto é imparcial ou ele toma um "partido" (o dos jovens)? Por quê?</p>
+                    <p class="bg-white shadow-md p-4 rounded-lg">4. Como a página organiza as informações? É fácil de entender? O uso de secções e listas ajuda?</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('active');
+                });
+            });
+            
+            const animatedElements = document.querySelectorAll('.animated');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
